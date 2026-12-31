@@ -23,10 +23,10 @@ fn root(name: &str) -> PathBuf {
 }
 
 /// What the rules see: the executable in `root/app`, the platform folder `platform`, and
-/// `FIGCRAFT_CONFIG_DIR` set to `config_dir` when given.
+/// `PROTOTYPE_CONFIG_DIR` set to `config_dir` when given.
 fn probe(root: &Path, platform: Option<PathBuf>, config_dir: Option<&'static str>) -> Probe {
     Probe {
-        env: Box::new(move |name| config_dir.filter(|_| name == "FIGCRAFT_CONFIG_DIR").map(OsString::from)),
+        env: Box::new(move |name| config_dir.filter(|_| name == "PROTOTYPE_CONFIG_DIR").map(OsString::from)),
         exe_dir: Some(root.join("app")),
         platform_config_dir: platform,
     }

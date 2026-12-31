@@ -47,7 +47,7 @@ pub struct Desktop {
 }
 
 /// The settings folder's name in the platform folder, as it always was (the suite keeps existing
-/// folder names), and craft-settings' app id: `FIGCRAFT_CONFIG_DIR` names another folder.
+/// folder names), and craft-settings' app id: `PROTOTYPE_CONFIG_DIR` names another folder.
 const APP_ID: &str = "Prototype";
 
 /// Where the preferences, recovery copies and installed plugins live ([`settings_dir`]), or the
@@ -77,7 +77,7 @@ fn platform_dir() -> Option<PathBuf> {
 }
 
 /// The settings folder by the suite's rules (craft-settings), from what `probe` sees:
-/// `FIGCRAFT_CONFIG_DIR` (set but empty: none, nothing read or written); a `portable` file next
+/// `PROTOTYPE_CONFIG_DIR` (set but empty: none, nothing read or written); a `portable` file next
 /// to the executable (next to the `.app` on macOS), which puts them in `config/` beside it; else
 /// `FigCraft` in the platform folder, where they always were. A portable folder without
 /// preferences yet starts with a copy of the platform folder's, so an existing copy that becomes
