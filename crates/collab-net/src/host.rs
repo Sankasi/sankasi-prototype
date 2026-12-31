@@ -135,7 +135,8 @@ impl Host {
             }
             false => (None, None),
         };
-        if true {
+        // Sankasi OS: no network beyond this machine.
+        if !cfg.addr.ip().is_loopback() {
             return Err(io::Error::other("Sankasi OS: this app makes no network request."));
         }
         let listener = match TcpListener::bind(cfg.addr) {

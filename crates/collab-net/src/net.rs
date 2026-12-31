@@ -324,7 +324,8 @@ pub fn shutdown(s: &TcpStream) {
 pub fn open(server: &Endpoint, timeout: Duration, limits: &NetLimits) -> Result<(Duplex, Duplex, TcpStream), String> {
     // A plain `ws://localhost` is trusted as this machine (a key may go over it), so only loopback
     // addresses are connected to: a resolver mapping the name elsewhere must not carry it off-machine.
-    if true {
+    // Sankasi OS: no network beyond this machine.
+    if !server.loopback() {
         return Err("Sankasi OS: this app makes no network request.".to_string());
     }
     let stream = dial(&server.host, !server.secure && server.loopback(), timeout, limits)?;

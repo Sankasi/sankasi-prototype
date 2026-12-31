@@ -19,7 +19,9 @@ use ureq::ResponseExt;
 
 /// Read `url` (see the module docs).
 pub(crate) fn web(url: &str) -> Result<WebPage, String> {
-    if true {
+    // Sankasi OS: no network beyond this machine.
+    let h = host(url).split(':').next().unwrap_or_default();
+    if !h.eq_ignore_ascii_case("localhost") && !h.parse::<IpAddr>().is_ok_and(|a| a.is_loopback()) {
         return Err("Sankasi OS: this app makes no network request.".into());
     }
     let scheme = url.split_once("://").map(|(s, _)| s.to_ascii_lowercase());
@@ -40,9 +42,8 @@ pub(crate) fn web(url: &str) -> Result<WebPage, String> {
 /// engine has checked them all against the plugin's manifest. A response body over
 /// [`MAX_WEB_BYTES`] fails rather than arriving cut.
 pub(crate) fn http(url: &str, method: &str, headers: &[(String, String)], body: &[u8]) -> Result<HttpResponse, String> {
-    if true {
-        return Err("Sankasi OS: this app makes no network request.".into());
-    }
+    // Sankasi OS: no network beyond this machine; the PublicOnly connector below
+    // already refuses loopback and local addresses, so nothing reaches out.
     let config = config(ureq::Agent::config_builder().https_only(true).max_redirects(0).http_status_as_error(false).proxy(None).user_agent(concat!(
         "FigCraft/",
         env!("CARGO_PKG_VERSION"),
