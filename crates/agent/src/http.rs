@@ -115,7 +115,10 @@ impl Http {
     }
 
     fn trusted(&self) -> Result<(), String> {
-        Err("Sankasi OS: this app makes no network request.".to_string())
+        match &self.trust_error {
+            Some(e) => Err(e.clone()),
+            None => Ok(()),
+        }
     }
 
     fn send(&self, request: ureq::RequestBuilder<ureq::typestate::WithBody>, headers: &[(&str, String)], body: &Value) -> Result<Reply, String> {
