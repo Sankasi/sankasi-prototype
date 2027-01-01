@@ -10,6 +10,9 @@ impl Session {
 
     /// A session with no documents (the home screen).
     pub fn empty() -> Self {
+        // Text layout needs real fonts: scan the system ones on first use, so a session
+        // measures text the same whether or not a caller scanned them first.
+        figcraft_text::scan_system_fonts_on_demand();
         // Before any pick, hover or tool tests a vector mask.
         crate::booleans::register_mask_outline();
         Self {
