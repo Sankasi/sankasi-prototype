@@ -457,6 +457,9 @@ mod no_download {
         Err("this app downloads no fonts".into())
     }
 }
+#[cfg(not(target_arch = "wasm32"))]
+pub use download::{allow_downloads, downloadable, downloads, downloads_allowed, source};
+#[cfg(target_arch = "wasm32")]
 pub use no_download::{allow_downloads, downloadable, downloads, downloads_allowed, source};
 
 /// Every string value of variable `id` in any mode, following aliases (each variable once).
