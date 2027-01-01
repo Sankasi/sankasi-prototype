@@ -141,6 +141,14 @@ impl Endpoint {
         }
     }
 
+    /// The host is this machine or its local network (loopback, private, or unspecified).
+    pub fn local(&self) -> bool {
+        match self.host.parse::<std::net::SocketAddr>() {
+            Ok(a) => a.ip().is_loopback() || a.ip().is_private() || a.ip().is_unspecified(),
+            Err(_) => self.host.rsplit_once(':').is_some_and(|(name, _)| name.eq_ignore_ascii_case("localhost")),
+        }
+    }
+
     /// Whether this endpoint is within an explicitly allowed server origin and path prefix.
     pub fn is_within(&self, allowed: &Endpoint) -> bool {
         self.secure == allowed.secure
