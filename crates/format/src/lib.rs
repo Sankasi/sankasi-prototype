@@ -1047,6 +1047,12 @@ pub fn write_file_atomic(path: &std::path::Path, bytes: &[u8]) -> std::io::Resul
                     let _ = std::fs::remove_file(&tmp);
                     return Err(e);
                 }
+                // Flush to disk before the rename: a crash or full disk after this point leaves
+                // the old file in place, never a half-written one.
+                if let Err(e) = file.sync_all() {
+                    let _ = std::fs::remove_file(&tmp);
+                    return Err(e);
+                }
                 return match std::fs::rename(&tmp, path) {
                     Ok(()) => Ok(()),
                     // Leave nothing behind when the file can't take its place.

@@ -296,6 +296,7 @@ pub static MENU: &[MenuItem] = &[
     // Help
     m!("Help", "Getting started", "help.gettingStarted"),
     m!("Help", "Keyboard shortcuts", "help.shortcuts"),
+    m!("Help", "Check for Updates", "help.checkForUpdates"),
     m!("Help", "About Prototype", "help.about"),
     // Toolbar
     m!("Tools", "Move", "tool.move"),
