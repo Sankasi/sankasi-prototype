@@ -253,7 +253,7 @@ fn a_drawing_finds_the_downloaded_icon_of_its_shape() {
     assert_eq!(found["total"], 3, "{found}");
     assert_eq!(found["icons"][0]["name"], "circle", "{found}");
     let boxy = json!([[[0, 0], [20, 0], [20, 20], [0, 20], [0, 0]]]);
-    let found = s.execute("icons.sketch", &json!({"strokes": boxy, "limit": 1})).unwrap();
+    let found = s.execute("icons.sketch", &json!({"library": "phosphor", "strokes": boxy, "limit": 1})).unwrap();
     assert_eq!(found["icons"].as_array().map(Vec::len), Some(1), "a limit shortens the list: {found}");
     assert_eq!(found["icons"][0]["name"], "square", "{found}");
     assert!(found["icons"][0]["score"].as_f64().is_some_and(|v| v > 0.0 && v <= 1.0), "{found}");
