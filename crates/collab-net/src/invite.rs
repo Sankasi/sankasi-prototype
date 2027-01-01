@@ -144,7 +144,10 @@ impl Endpoint {
     /// The host is this machine or its local network (loopback, private, or unspecified).
     pub fn local(&self) -> bool {
         match self.host.parse::<std::net::SocketAddr>() {
-            Ok(a) => a.ip().is_loopback() || a.ip().is_private() || a.ip().is_unspecified(),
+            Ok(a) => match a.ip() {
+                std::net::IpAddr::V4(v4) => v4.is_loopback() || v4.is_private() || v4.is_unspecified(),
+                std::net::IpAddr::V6(v6) => v6.is_loopback() || v6.is_unspecified(),
+            },
             Err(_) => self.host.rsplit_once(':').is_some_and(|(name, _)| name.eq_ignore_ascii_case("localhost")),
         }
     }
